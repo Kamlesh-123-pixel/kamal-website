@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kamal's World</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1020;
+            color: white;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #11182d;
+            padding: 18px;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+        }
+
+        nav button {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            padding: 10px 15px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        nav button:hover {
+            background: #2563eb;
+            transform: translateY(-3px);
+        }
+
+        /* GENERAL */
+
+        section {
+            min-height: 100vh;
+            padding: 80px 8%;
+            display: none;
+        }
+
+        section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        h1 span {
+            color: #60a5fa;
+        }
+
+        h2 {
+            font-size: 38px;
+            margin-bottom: 20px;
+            color: #60a5fa;
+        }
+
+        p {
+            color: #cbd5e1;
+            line-height: 1.7;
+            font-size: 18px;
+        }
+
+        /* HOME */
+
+        #home {
+            text-align: center;
+        }
+
+        .hero {
+            max-width: 900px;
+            margin: auto;
+            padding-top: 80px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .options {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+
+        .option {
+            width: 250px;
+            padding: 35px 20px;
+            background: #151e35;
+            border: 1px solid #263453;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .option:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 10px 40px rgba(37,99,235,0.3);
+            border-color: #60a5fa;
+        }
+
+        .option .icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .option h3 {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        /* CARDS */
+
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .card {
+            background: #151e35;
+            padding: 25px;
+            border-radius: 18px;
+            width: 280px;
+            border: 1px solid #263453;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            border-color: #60a5fa;
+        }
+
+        .card h3 {
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            font-size: 15px;
+        }
+
+        /* BUTTON */
+
+        .btn {
+            margin-top: 25px;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 10px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #3b82f6;
+            transform: scale(1.05);
+        }
+
+        /* DRAWING */
+
+        .drawing {
+            cursor: pointer;
+        }
+
+        .drawing-box {
+            height: 170px;
+            background: #202a44;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        /* MODAL */
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+            padding: 20px;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #151e35;
+            padding: 35px;
+            border-radius: 20px;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .close {
+            background: #dc2626;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #080c18;
+            color: #94a3b8;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+
+            nav {
+                gap: 5px;
+                flex-wrap: wrap;
+            }
+
+            nav button {
+                font-size: 13px;
+            }
+
+            h1 {
+                font-size: 40px;
+            }
+
+            h2 {
+                font-size: 30px;
+            }
+
+            .option {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <button onclick="showPage('home')">🏠 Home</button>
+    <button onclick="showPage('gaming')">🎮 Gaming</button>
+    <button onclick="showPage('drawing')">✏️ Drawing</button>
+    <button onclick="showPage('coding')">💻 Coding</button>
+    <button onclick="showPage('about')">👤 About Me</button>
+</nav>
+
+
+<!-- HOME -->
+
+<section id="home" class="active">
+
+    <div class="hero">
+
+        <h1>Hi, I'm <span>Kamal</span> 👋</h1>
+
+        <p>
+            Welcome to my personal website!
+            I'm interested in gaming, drawing and coding.
+            Explore the options below to learn more about me.
+        </p>
+
+        <div class="options">
+
+            <div class="option" onclick="showPage('gaming')">
+                <div class="icon">🎮</div>
+                <h3>Gaming</h3>
+                <p>My gaming interests and favorite games.</p>
+            </div>
+
+            <div class="option" onclick="showPage('drawing')">
+                <div class="icon">✏️</div>
+                <h3>Drawing</h3>
+                <p>My drawings, sketches and artwork.</p>
+            </div>
+
+            <div class="option" onclick="showPage('coding')">
+                <div class="icon">💻</div>
+                <h3>Coding</h3>
+                <p>My coding journey and projects.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- GAMING -->
+
+<section id="gaming">
+
+    <h2>🎮 Gaming</h2>
+
+    <p>
+        Gaming is one of my favorite hobbies.
+        I enjoy playing games, improving my skills and discovering new games.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🔫 Call of Duty: Warzone</h3>
+
+            <p>
+                One of my favorite games.
+                I enjoy the fast gameplay, strategy and competitive matches.
+            </p>
+
+            <button class="btn"
+                onclick="openModal(
+                'Call of Duty: Warzone',
+                'Warzone is a fast-paced battle royale game where strategy, teamwork and aiming are important.'
+                )">
+                More Info
+            </button>
+        </div>
+
+        <div class="card">
+            <h3>🎯 My Goal</h3>
+
+            <p>
+                Improve my gameplay, learn from my matches
+                and become a better player.
+            </p>
+        </div>
+
+    </div>
+
+    <button class="btn" onclick="showPage('home')">
+        ← Back to Home
+    </button>
+
+</section>
+
+
+<!-- DRAWING -->
+
+<section id="drawing">
+
+    <h2>✏️ Drawing</h2>
+
+    <p>
+        I'm learning drawing and practicing pencil sketches.
+        I want to improve step by step and create better artwork.
+    </p>
+
+    <div class="cards">
+
+        <div class="card drawing"
+            onclick="openModal(
+            'Pencil Sketch',
+            'This is a placeholder for one of my pencil sketches. You can replace it with your own drawing later!'
+            )">
+
+            <div class="drawing-box">✏️</div>
+
+            <h3>Pencil Sketch</h3>
+
+            <p>Click to see information.</p>
+
+        </div>
+
+
+        <div class="card drawing"
+            onclick="openModal(
+            'Gojo Satoru',
+            'A Gojo Satoru pencil-sketch project. Replace this placeholder with your own artwork!'
+            )">
+
+            <div class="drawing-box">👁️</div>
+
+            <h3>Gojo Satoru</h3>
+
+            <p>Anime sketch project.</p>
+
+        </div>
+
+
+        <div class="card drawing"
+            onclick="openModal(
+            'Future Drawing',
+            'This space can be used for another drawing you create in the future.'
+            )">
+
+            <div class="drawing-box">🎨</div>
+
+            <h3>Future Drawing</h3>
+
+            <p>Your next artwork goes here.</p>
+
+        </div>
+
+    </div>
+
+    <button class="btn" onclick="showPage('home')">
+        ← Back to Home
+    </button>
+
+</section>
+
+
+<!-- CODING -->
+
+<section id="coding">
+
+    <h2>💻 Coding</h2>
+
+    <p>
+        I'm learning HTML, CSS and JavaScript.
+        This website is one of my first projects!
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>🌐 My First Website</h3>
+
+            <p>
+                A personal website created using HTML and CSS.
+            </p>
+
+            <button class="btn"
+                onclick="openModal(
+                'My First Website',
+                'This project uses HTML, CSS and JavaScript to create an interactive personal website.'
+                )">
+                View Project
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>🧮 Calculator</h3>
+
+            <p>
+                A future project where I can practice JavaScript.
+            </p>
+
+            <button class="btn"
+                onclick="openModal(
+                'Calculator',
+                'This is a future JavaScript project. You can build it when you learn more JavaScript!'
+                )">
+                View Project
+            </button>
+
+        </div>
+
+    </div>
+
+    <button class="btn" onclick="showPage('home')">
+        ← Back to Home
+    </button>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <h2>👤 About Me</h2>
+
+    <p>
+        Hi! I'm Kamal.
+        I enjoy gaming, drawing and learning coding.
+        I'm still learning, but I want to keep improving
+        and create cool things.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🎮 Hobby</h3>
+            <p>Gaming and exploring new games.</p>
+        </div>
+
+        <div class="card">
+            <h3>✏️ Skill I'm Learning</h3>
+            <p>Drawing and pencil sketching.</p>
+        </div>
+
+        <div class="card">
+            <h3>💻 Learning</h3>
+            <p>HTML, CSS and JavaScript.</p>
+        </div>
+
+    </div>
+
+    <button class="btn" onclick="showPage('home')">
+        ← Back to Home
+    </button>
+
+</section>
+
+
+<!-- POPUP -->
+
+<div id="modal" class="modal">
+
+    <div class="modal-content">
+
+        <h2 id="modalTitle"></h2>
+
+        <p id="modalText"></p>
+
+        <button class="close" onclick="closeModal()">
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+
+<footer>
+    Made by Kamal ❤️ | My Personal Website
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    function showPage(pageId) {
+
+        // Hide every section
+        const sections = document.querySelectorAll("section");
+
+        sections.forEach(section => {
+            section.classList.remove("active");
+        });
+
+        // Show selected section
+        document.getElementById(pageId).classList.add("active");
+
+        // Scroll to top
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+
+
+    function openModal(title, text) {
+
+        document.getElementById("modalTitle").textContent = title;
+
+        document.getElementById("modalText").textContent = text;
+
+        document.getElementById("modal").classList.add("show");
+    }
+
+
+    function closeModal() {
+
+        document.getElementById("modal").classList.remove("show");
+    }
+
+
+    // Close popup if you click outside it
+
+    document.getElementById("modal").addEventListener("click", function(event) {
+
+        if (event.target === this) {
+            closeModal();
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
